@@ -12,7 +12,7 @@ A full‑stack JavaScript web application that allows users to search for artist
 
 ### Search Storage & API
 - Stores each search in a MySQL database using Sequelize ORM.
-- Stores: artist name, country, number of tracks returned.
+- Stores: artist name, country, number of tracks.
 - Provides an API endpoint returning the latest 20 searches.
 
 ### Real-Time Chat
@@ -32,16 +32,15 @@ A full‑stack JavaScript web application that allows users to search for artist
 - React.js (TypeScript)
 - Vite
 - Bootstrap 5
-- Axios
-- WebSocket API
 
 ### Backend
 - Node.js + Express.js
 - WebSocket (`ws`)
 - Sequelize ORM
-- MySQL / MariaDB
+- MySQL
 - dotenv
 - CORS
+- Axios
 
 ### External APIs
 - Spotify Web API
