@@ -141,7 +141,22 @@ Expected request body:
 ```
 
 ### GET `http://localhost:4000/api/searches/latest`
-Returns the most recent searches stored in the database.
+Returns the most recent searches stored in the database. It stores last 20 searches. 
+Example of the structure:
+```
+[
+  {
+    "artist_name": "Massive Attack",
+    "country_name": "france",
+    "track_count": 520
+  },
+  {
+    "artist_name": "Massive Attack",
+    "country_name": "United Kingdom",
+    "track_count": 602
+  }
+]
+```
 
 
 ## Notes
