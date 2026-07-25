@@ -5,7 +5,7 @@ const Artist = require('../models/Artist');
 const Search = require('../models/Search');
 
 const getCountryFromIP = require('../controllers/geoLocationService');
-const { searchArtistByName, getTopTracks } = require('../controllers/spotifyService');
+const { searchArtistByName, getTopTracks, getTotalTracks } = require('../controllers/spotifyService');
 
 router.post('/', async (req, res) => {
   try {
@@ -51,6 +51,7 @@ router.post('/', async (req, res) => {
 
     // Get top tracks
     const tracks = await getTopTracks(artist.id, countryCode);
+    const totalTracks = await getTotalTracks(artist.id, countryCode);
 
     // Store search in DB
     const [artistRecord] = await Artist.findOrCreate({
@@ -62,14 +63,14 @@ router.post('/', async (req, res) => {
       artist_id: artistRecord.id,
       country_code: countryCode,
       country_name: countryFullName,
-      track_count: tracks.length
+      track_count: totalTracks
     });
 
     res.json({
       artist: artist.name,
       country: countryFullName,
       tracks,
-      track_count: tracks.length
+      track_count: totalTracks
     });
 
   } catch (err) {
